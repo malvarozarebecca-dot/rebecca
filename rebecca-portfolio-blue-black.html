@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Personal portfolio Rebecca Malvaroza — Management Student, Youth Leader, Public Speaker, and Content Creator.">
+  <title>Rebecca Malvaroza | Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080d18;
+      --bg-soft: #0d1525;
+      --panel: #111d31;
+      --panel-2: #14233b;
+      --blue: #4d8dff;
+      --blue-bright: #79adff;
+      --cyan: #71d4ed;
+      --text: #f4f7ff;
+      --muted: #a8b5ca;
+      --line: rgba(143, 177, 230, .17);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(44, 105, 207, .18), transparent 34rem),
+        radial-gradient(ellipse at 0% 38%, rgba(40, 110, 160, .10), transparent 32rem),
+        var(--bg);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(8, 13, 24, .78);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font: 800 1rem Manrope, sans-serif; letter-spacing: .04em; }
+    .brand span { color: var(--blue-bright); }
+    .nav-links { display: flex; gap: 25px; align-items: center; color: var(--muted); font-size: .9rem; }
+    .nav-links a:hover { color: white; }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--panel); color: white; border-radius: 10px; padding: 8px 12px; }
+
+    .hero { padding: 92px 0 84px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 64px; min-height: 620px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--blue-bright); font-size: .78rem; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 28px; height: 1px; background: var(--blue); }
+    h1, h2, h3 { font-family: Manrope, sans-serif; line-height: 1.15; }
+    h1 { margin: 20px 0 18px; font-size: clamp(2.8rem, 6vw, 5.3rem); letter-spacing: -.065em; }
+    h1 span { display: block; color: var(--blue-bright); }
+    .hero-copy { max-width: 610px; color: var(--muted); font-size: 1.08rem; }
+    .hero-copy strong { color: var(--text); font-weight: 600; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 13px 21px; border-radius: 999px; font-weight: 700; font-size: .92rem; transition: .2s ease; }
+    .btn-primary { color: #07101f; background: linear-gradient(135deg, #8bc0ff, #4d8dff); box-shadow: 0 10px 30px rgba(77,141,255,.22); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(77,141,255,.32); }
+    .btn-outline { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .btn-outline:hover { border-color: var(--blue); background: rgba(77,141,255,.08); }
+
+    .profile-frame { position: relative; width: min(100%, 370px); justify-self: center; }
+    .profile-frame:before { content: ""; position: absolute; inset: -16px 16px 16px -16px; border: 1px solid rgba(121,173,255,.55); border-radius: 30px; }
+    .profile-card {
+      position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 28px;
+      background: linear-gradient(145deg, #1b3761, #0d1728 65%);
+      border: 1px solid rgba(143,177,230,.25); box-shadow: var(--shadow);
+      display: grid; place-items: center; text-align: center; padding: 30px;
+    }
+    .profile-placeholder { color: rgba(235,244,255,.82); }
+    .profile-placeholder .initials { font: 800 5rem Manrope, sans-serif; letter-spacing: -.1em; color: rgba(155,197,255,.9); }
+    .profile-placeholder p { margin: 10px 0 0; color: #b9cce8; font-size: .88rem; }
+    .profile-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 28px;
+    }
+    .photo-note { position: absolute; bottom: 18px; left: 18px; right: 18px; color: #dceaff; font-size: .72rem; opacity: .78; }
+
+    section { padding: 82px 0; }
+    .section-head { max-width: 680px; margin-bottom: 34px; }
+    .section-head h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 13px 0; letter-spacing: -.045em; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 26px; }
+    .panel { background: linear-gradient(145deg, rgba(20,35,59,.92), rgba(13,21,37,.92)); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); }
+    .quote { font: 700 1.5rem/1.45 Manrope, sans-serif; color: #dceaff; }
+    .quote span { color: var(--blue-bright); }
+    .about-text { color: var(--muted); }
+    .about-text strong { color: var(--text); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .tag { border: 1px solid rgba(121,173,255,.22); color: #c6dcff; background: rgba(77,141,255,.08); border-radius: 999px; padding: 7px 12px; font-size: .78rem; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .item-card { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 20px; padding: 24px; transition: .2s ease; }
+    .item-card:hover { transform: translateY(-5px); border-color: rgba(121,173,255,.55); }
+    .item-card .number { color: var(--blue-bright); font: 800 1.8rem Manrope, sans-serif; }
+    .item-card h3 { margin: 13px 0 9px; font-size: 1.08rem; }
+    .item-card p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .timeline { display: grid; gap: 14px; }
+    .timeline-item { display: grid; grid-template-columns: 155px 1fr; gap: 22px; padding: 22px 24px; background: rgba(17,29,49,.75); border: 1px solid var(--line); border-radius: 18px; }
+    .timeline-year { color: var(--blue-bright); font-weight: 700; }
+    .timeline-item h3 { margin: 0 0 5px; font-size: 1.05rem; }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: .9rem; }
+
+    .project-card { min-height: 220px; display: flex; flex-direction: column; justify-content: space-between; }
+    .project-label { color: var(--cyan); font-size: .75rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+    .contact { text-align: center; background: linear-gradient(135deg, rgba(26,57,103,.65), rgba(13,21,37,.6)); border: 1px solid var(--line); border-radius: 30px; padding: 54px 28px; }
+    .contact h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 12px 0; }
+    .contact p { color: var(--muted); max-width: 570px; margin: 0 auto 24px; }
+    footer { padding: 28px 0 38px; border-top: 1px solid var(--line); color: #8392aa; font-size: .82rem; }
+    footer .container { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .small-note { color: #8292aa; font-size: .78rem; margin-top: 18px; }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; padding-top: 65px; text-align: center; }
+      .hero-copy { margin: auto; }
+      .hero-actions { justify-content: center; }
+      .profile-frame { width: min(78%, 330px); }
+      .about-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; right: 0; padding: 18px 24px; background: #0b1424; border-bottom: 1px solid var(--line); flex-direction: column; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-block; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, 1120px); }
+      section { padding: 62px 0; }
+      .cards { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 7px; }
+      .panel { padding: 23px; }
+      footer .container { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home">REBECCA<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Buka navigasi">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Personal Portfolio</div>
+        <h1>Rebecca <span>Malvaroza.</span></h1>
+        <p class="hero-copy">
+          Management Student <strong>at MNC University</strong> · Youth Leader · Public Speaker · Content Creator.
+          <br><br>
+          I believe every opportunity is a chance to learn, create, and bring meaningful impact to the people around me.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#about">Explore My Journey</a>
+          <a class="btn btn-outline" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+      <div class="profile-frame">
+        <div class="profile-card">
+          <img
+            src="rebecca.jpg"
+            alt="Foto profesional Rebecca Malvaroza"
+            class="profile-photo"
+          >
+          <div class="photo-note">Rebecca Malvaroza</div>
+        </div>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">01 / About Me</div>
+          <h2>Curious mind. Purposeful steps.</h2>
+          <p>A short introduction to the person behind the projects, experiences, and ambitions.</p>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <div class="quote">“Turning opportunities into <span>meaningful impact.</span>”</div>
+          </div>
+          <div class="panel">
+            <p class="about-text">
+              Halo, saya <strong>Rebecca Malvaroza</strong>, mahasiswa Manajemen di <strong>MNC University</strong> yang berasal dari Muara Enim, Sumatera Selatan. Saya memiliki ketertarikan pada kepemimpinan, komunikasi, dunia kreatif, dan pengembangan generasi muda.
+              <br><br>
+              Perjalanan saya dibentuk oleh pengalaman organisasi, kompetisi, kegiatan sosial, public speaking, dan content creation. Saya senang bertemu orang baru, berkolaborasi, serta mengubah kesempatan menjadi pengalaman yang bermanfaat.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Leadership</span><span class="tag">Communication</span><span class="tag">Public Speaking</span><span class="tag">Content Creation</span><span class="tag">Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">02 / Achievements</div>
+          <h2>Milestones worth remembering.</h2>
+          <p>Selected recognitions from academic, youth, creative, and cultural activities.</p>
+        </div>
+        <div class="cards">
+          <article class="item-card"><div class="number">01</div><h3>Juara 2 Pemuda Berprestasi</h3><p>Kabupaten Muara Enim · 2025</p></article>
+          <article class="item-card"><div class="number">02</div><h3>Puteri Pelajar Indonesia Kebudayaan</h3><p>National-level youth pageant · 2025</p></article>
+          <article class="item-card"><div class="number">03</div><h3>Juara 1 Kreator Terpilih U-Report</h3><p>UNICEF · 2024</p></article>
+          <article class="item-card"><div class="number">04</div><h3>Juara 1 Video Edukasi BGST</h3><p>Universitas Sriwijaya · 2023</p></article>
+          <article class="item-card"><div class="number">05</div><h3>Juara 2 Pelajar Pelopor Keselamatan</h3><p>Muara Enim · 2024/2025</p></article>
+          <article class="item-card"><div class="number">06</div><h3>RU 1 Puteri Nusantara Sumatera Selatan</h3><p>Regional achievement · 2025</p></article>
+        </div>
+        <p class="small-note">Catatan: pastikan kembali nama resmi penghargaan, penyelenggara, dan tahun sebelum website dipublikasikan.</p>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">03 / Leadership & Experience</div>
+          <h2>Growing through contribution.</h2>
+          <p>Experiences that shaped my teamwork, initiative, and communication skills.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item"><div class="timeline-year">2021 — 2022</div><div><h3>Ketua OSIS · SMPN 1 Muara Enim</h3><p>Led student initiatives and collaborative school activities, including Festival Karya “Spensa Bersama Bisa”.</p></div></article>
+          <article class="timeline-item"><div class="timeline-year">2024 — 2025</div><div><h3>Wakil Ketua Umum · PIK-R Tembesu</h3><p>Contributed to youth development activities, peer engagement, and educational content.</p></div></article>
+          <article class="timeline-item"><div class="timeline-year">2025 — Present</div><div><h3>Founder · Grow Smart</h3><p>Initiated a youth development movement that encourages confidence, competitiveness, and cultural awareness.</p></div></article>
+          <article class="timeline-item"><div class="timeline-year">Current</div><div><h3>Brand Ambassador · TribunX Kompas TV & Pintarly</h3><p>Creates promotional and educational content while building communication and digital storytelling skills.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">04 / Projects & Initiatives</div>
+          <h2>Ideas into action.</h2>
+          <p>A selection of initiatives and creative work focused on education, safety, and youth participation.</p>
+        </div>
+        <div class="cards">
+          <article class="item-card project-card"><div><div class="project-label">Youth Development</div><h3>Grow Smart</h3><p>A youth initiative promoting confidence, competitiveness, and cultural awareness among students.</p></div><span class="tag">Founder</span></article>
+          <article class="item-card project-card"><div><div class="project-label">Road Safety</div><h3>SIGAP</h3><p>Senam Interaktif Generasi Aman Berlalu Lintas: a creative educational movement introducing road-safety awareness.</p></div><span class="tag">Initiative</span></article>
+          <article class="item-card project-card"><div><div class="project-label">Digital Creativity</div><h3>Content & Public Speaking</h3><p>Educational, advocacy, and promotional storytelling through video, stage performance, and public communication.</p></div><span class="tag">Creative Work</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <div class="eyebrow">05 / Contact</div>
+          <h2>Let’s create something meaningful.</h2>
+          <p>Open to meaningful collaborations, youth initiatives, creative projects, and opportunities to learn and contribute.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a class="btn btn-primary" href="https://www.instagram.com/rebecca_malvaroza/" target="_blank" rel="noopener">Instagram</a>
+            <a class="btn btn-outline" href="https://www.tiktok.com/@mlvrz_ca" target="_blank" rel="noopener">TikTok</a>
+          </div>
+          <p class="small-note">Tambahkan email profesional dan LinkedIn di sini jika sudah siap ditampilkan secara publik.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> Rebecca Malvaroza. All rights reserved.</span>
+      <span>Designed with purpose · Blue & Midnight</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+  </script>
+</body>
+</html>
